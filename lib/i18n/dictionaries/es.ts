@@ -95,6 +95,39 @@ export const es: Partial<Record<DictKey, string>> = {
   "form.success.h": "Gracias — lo recibimos.",
   "form.success.p": "Un miembro de nuestro equipo se comunicará pronto por su método de contacto preferido.",
 
+  // Desglose de transparencia del VDP (cada cifra etiquetada como estimado)
+  "vdp.breakdownTitle": "El precio completo — sin nada oculto",
+  "vdp.bd.price": "Precio del auto",
+  "vdp.bd.tax": "Impuesto estimado",
+  "vdp.bd.reg": "Registro y cargos gubernamentales estimados",
+  "vdp.bd.doc": "Cargo de documentos",
+  "vdp.bd.total": "Total estimado para llevártelo",
+  "vdp.bd.est": "est",
+  "vdp.bd.note": "Son estimados para mostrarte el panorama completo desde el inicio. Tus impuestos y cargos exactos se confirman en la compra según tu dirección y el DMV. No agregamos cargos sorpresa.",
+
+  // Preferencias / personalización (en el dispositivo, no sensible)
+  "pref.fitsBudget": "dentro de tu presupuesto",
+  "pref.reorderedForYou": "Reordenado para ti",
+  "pref.basedOnInterest": "según tu interés en",
+  "pref.recentlyViewed": "Vistos recientemente",
+  "pref.continueTitle": "Continúa donde te quedaste",
+  "pref.continueSub": "Autos que viste recientemente.",
+  "pref.save": "Guardar",
+  "pref.saved": "Guardado",
+  "pref.favorite": "Guardar este auto",
+  "pref.removeFavorite": "Quitar",
+
+  // Aviso suave de presupuesto (solo tras interés real)
+  "aff.q": "¿Quieres ver autos cerca del pago mensual que tienes en mente?",
+  "aff.monthly": "Pago mensual",
+  "aff.budget": "Presupuesto total",
+  "aff.cash": "Compra en efectivo",
+  "aff.unsure": "Aún no estoy seguro",
+  "aff.optional": "Opcional — puedes cambiarlo cuando quieras.",
+
+  // Historial del vehículo (pendiente de proveedor y URLs por VIN)
+  "history.pending": "Reporte de historial — próximamente",
+
   // Legal
   "legal.disclosuresTitle": "Avisos importantes",
 };

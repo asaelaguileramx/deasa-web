@@ -24,7 +24,17 @@ export type AnalyticsEventName =
   | "sell_car_submit"
   | "trade_in_start"
   | "trade_in_submit"
-  | "language_change";
+  | "language_change"
+  | "favorite_add"
+  | "favorite_remove"
+  | "recently_viewed_click"
+  | "breakdown_open"
+  | "affordability_prompt_shown"
+  | "affordability_pref_set"
+  | "affordability_prompt_dismissed"
+  | "preferences_reset"
+  | "favorites_cleared"
+  | "contact_channel_set";
 
 export interface AnalyticsEvent {
   name: AnalyticsEventName;
@@ -40,4 +50,5 @@ export const ANALYTICS_EVENTS: AnalyticsEventName[] = [
   "payment_calculator_complete", "finance_cta_click", "dealercenter_application_redirect",
   "call_click", "text_click", "whatsapp_click", "test_drive_start", "test_drive_submit",
   "sell_car_start", "sell_car_submit", "trade_in_start", "trade_in_submit", "language_change",
+  "favorite_add", "favorite_remove", "recently_viewed_click", "breakdown_open", "affordability_prompt_shown", "affordability_pref_set", "affordability_prompt_dismissed", "preferences_reset", "favorites_cleared", "contact_channel_set",
 ];

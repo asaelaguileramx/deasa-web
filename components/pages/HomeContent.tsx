@@ -5,6 +5,7 @@ import { useAnalytics } from "@/lib/analytics/context";
 import { Container, Readout } from "@/components/ui/primitives";
 import { VehicleCard } from "@/components/VehicleCard";
 import { ContactRail } from "@/components/ContactRail";
+import { ContinueStrip } from "@/components/ContinueStrip";
 import { siteConfig } from "@/lib/config";
 import type { Vehicle } from "@/lib/inventory/types";
 
@@ -12,7 +13,7 @@ const Check = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden><path d="M20 6L9 17l-5-5" /></svg>
 );
 
-export function HomeContent({ featured }: { featured: Vehicle[] }) {
+export function HomeContent({ featured, all }: { featured: Vehicle[]; all: Vehicle[] }) {
   const t = useT();
   const track = useAnalytics();
 
@@ -29,6 +30,8 @@ export function HomeContent({ featured }: { featured: Vehicle[] }) {
           </div>
         </Container>
       </section>
+
+      <ContinueStrip vehicles={all} />
 
       <section className="section">
         <Container>

@@ -136,6 +136,39 @@ export const en = {
   "contact.title": "Contact & Visit",
   "contact.appointment": "Request an appointment",
 
+  // VDP transparency breakdown (itemized; every figure labeled estimate)
+  "vdp.breakdownTitle": "The full price — nothing hidden",
+  "vdp.bd.price": "Vehicle price",
+  "vdp.bd.tax": "Estimated sales tax",
+  "vdp.bd.reg": "Estimated registration & gov. fees",
+  "vdp.bd.doc": "Dealer document fee",
+  "vdp.bd.total": "Estimated drive-away total",
+  "vdp.bd.est": "est",
+  "vdp.bd.note": "These are estimates to show the full picture up front. Your exact taxes and fees are confirmed at purchase based on your address and the DMV. We don't add surprise charges.",
+
+  // Preferences / personalization (device-level, non-sensitive)
+  "pref.fitsBudget": "fits your budget",
+  "pref.reorderedForYou": "Reordered for you",
+  "pref.basedOnInterest": "based on your interest in",
+  "pref.recentlyViewed": "Recently viewed",
+  "pref.continueTitle": "Pick up where you left off",
+  "pref.continueSub": "Vehicles you recently viewed.",
+  "pref.save": "Save",
+  "pref.saved": "Saved",
+  "pref.favorite": "Save this vehicle",
+  "pref.removeFavorite": "Remove",
+
+  // Affordability soft prompt (offered only after meaningful interest)
+  "aff.q": "Want to see vehicles around a monthly payment that feels comfortable?",
+  "aff.monthly": "Monthly payment",
+  "aff.budget": "Total budget",
+  "aff.cash": "Cash purchase",
+  "aff.unsure": "Not sure yet",
+  "aff.optional": "Optional — you can change this anytime.",
+
+  // Vehicle history (pending a provider + per-VIN URLs)
+  "history.pending": "History report — coming soon",
+
   // Legal / disclaimers handled centrally (see lib/disclaimers)
   "legal.disclosuresTitle": "Important disclosures",
 } as const;

@@ -2,8 +2,9 @@
 import { useMemo, useState } from "react";
 import { useT } from "@/lib/i18n/context";
 import { useAnalytics } from "@/lib/analytics/context";
+import { usePreferences } from "@/lib/preferences/context";
 import { VehicleCard } from "./VehicleCard";
-import { money } from "@/lib/payment";
+import { estimateMonthly, money } from "@/lib/payment";
 import type { Vehicle } from "@/lib/inventory/types";
 
 type Facets = { makes: string[]; models: string[]; bodyStyles: string[]; priceMax: number; mileageMax: number };
@@ -12,6 +13,7 @@ type State = "ready" | "loading" | "error";
 export function InventoryBrowser({ vehicles, facets, state = "ready" }: { vehicles: Vehicle[]; facets: Facets; state?: State }) {
   const t = useT();
   const track = useAnalytics();
+  const prefs = usePreferences();
   const [search, setSearch] = useState("");
   const [make, setMake] = useState("");
   const [body, setBody] = useState("");
@@ -37,6 +39,30 @@ export function InventoryBrowser({ vehicles, facets, state = "ready" }: { vehicl
     }
     return out;
   }, [vehicles, search, make, body, maxPrice, maxMiles, sort]);
+
+  // "DEASA adapts": gently float the customer's interest to the front. Never hides
+  // anything; only reorders, and only when the customer hasn't chosen a sort.
+  const top = prefs.topBodyInterest();
+  const recent = prefs.recentlyViewed();
+  const aff = prefs.affordability();
+  let list = filtered;
+  let personalNote: string | null = null;
+  if (sort === "newest" && prefs.hydrated && (top || recent.length)) {
+    const score = (v: Vehicle) => {
+      let s = 0;
+      const price = v.salePrice ?? v.price;
+      if (top && v.bodyStyle === top) s += 2;
+      const ri = recent.indexOf(v.stockNumber);
+      if (ri > -1) s += (recent.length - ri) * 0.4;
+      if (aff?.type === "monthly" && aff.value && estimateMonthly(price, 3000, 60) <= aff.value * 1.06) s += 1.2;
+      if (aff?.type === "budget" && aff.value && price <= aff.value * 1.03) s += 1.2;
+      return s;
+    };
+    if (filtered.some((v) => score(v) > 0)) {
+      list = [...filtered].sort((a, b) => score(b) - score(a));
+      personalNote = top ? `${t("pref.reorderedForYou")} · ${t("pref.basedOnInterest")} ${top}` : t("pref.reorderedForYou");
+    }
+  }
 
   const activeFilters = [
     make && { k: "make", label: make, clear: () => setMake("") },
@@ -96,7 +122,8 @@ export function InventoryBrowser({ vehicles, facets, state = "ready" }: { vehicl
       </div>
 
       <div className="inv-summary">
-        <span className="inv-count">{state === "ready" ? `${filtered.length} ${t("inv.results")}` : "\u00A0"}</span>
+        <span className="inv-count">{state === "ready" ? `${list.length} ${t("inv.results")}` : "\u00A0"}</span>
+        {personalNote && <span className="inv-foryou">✦ {personalNote}</span>}
         {activeFilters.length > 0 && (
           <div className="inv-chips">
             {activeFilters.map((f) => (
@@ -120,7 +147,7 @@ export function InventoryBrowser({ vehicles, facets, state = "ready" }: { vehicl
         </div>
       )}
 
-      {state === "ready" && filtered.length === 0 && (
+      {state === "ready" && list.length === 0 && (
         <div className="inv-state">
           <h2>{t("inv.empty.h")}</h2>
           <p>{t("inv.empty.p")}</p>
@@ -128,9 +155,9 @@ export function InventoryBrowser({ vehicles, facets, state = "ready" }: { vehicl
         </div>
       )}
 
-      {state === "ready" && filtered.length > 0 && (
+      {state === "ready" && list.length > 0 && (
         <div className="inv-grid">
-          {filtered.map((v, i) => <VehicleCard key={v.stockNumber} v={v} priority={i < 3} />)}
+          {list.map((v, i) => <VehicleCard key={v.stockNumber} v={v} priority={i < 3} />)}
         </div>
       )}
     </div>
